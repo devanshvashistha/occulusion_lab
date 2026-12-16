@@ -49,4 +49,4 @@ def result(name):
 
 
 if __name__ == '__main__':
-    app.run(host='127.0.0.1', port=5072, threaded=False)
+    app.run(host='127.0.0.1', port=8080, threaded=True, use_reloader=False)

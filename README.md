@@ -6,7 +6,7 @@ A reconstruction of *Evaluating the Faithfulness of Occlusion-Based Explanations
 
 Open **Occlusion Lab.html** directly in a desktop browser. It works offline. It includes 216 precomputed cases covering all training and test families, both fills and three budgets for four drawings per test family in split 0. The results tab includes the full ten-split study and the paper's main tables separately.
 
-For live calculations on all 90 held-out drawings per split, run **Start Lab.cmd** on Windows with Python 3.14 installed. On first use it installs the pinned packages into a local virtual environment. Open http://127.0.0.1:5072/ when the server starts. Close the terminal to stop it.
+For live calculations on all 90 held-out drawings per split, run **Start Lab.cmd** on Windows with Python 3.14 installed. On first use it installs the pinned packages into a local virtual environment. Open http://localhost:8080/ when the server starts. Close the terminal to stop it.
 
 ## Three-minute presentation
 

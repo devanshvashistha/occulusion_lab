@@ -8,7 +8,7 @@ if not exist ".venv\Scripts\python.exe" (
 if errorlevel 1 (
     ".venv\Scripts\python.exe" -m pip install -r requirements.txt || goto failed
 )
-echo Open http://127.0.0.1:5072/ once the server starts.
+echo Open http://localhost:8080/ once the server starts.
 ".venv\Scripts\python.exe" app.py
 if errorlevel 1 goto failed
 exit /b 0
