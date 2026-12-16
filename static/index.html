@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Occlusion Lab · Face forgery research</title><link rel="stylesheet" href="/static/style.css"><script defer src="/static/lab.js"></script></head>
+<body><header><div class="wrap row">
+<strong class="brand"><svg width="34" height="34" viewBox="0 0 34 34" fill="#007b70"><rect width="15" height="15" rx="3"/><rect y="18" width="15" height="15" rx="3"/><rect x="18" y="18" width="15" height="15" rx="3"/><rect x="20" y="1" width="12" height="12" rx="3" fill="#f58c4c" transform="rotate(12 26 7)"/></svg>Occlusion Lab</strong>
+<nav><button class="active">Image explorer</button><button>Transfer results</button><button>Methodology</button></nav>
+<span class="status"><i></i> Synthetic study</span></div></header>
+<main class="wrap">
+<section>
+<div class="row title"><div><h1>Explanation faithfulness</h1>
+<p>See which patches influence a face forgery prediction, then test what happens without them.</p></div>
+<button id="export" class="primary" disabled><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export sample</button></div>
+<form class="card">
+<label>Training family<select name="source"></select></label>
+<button id="swap" type="button" title="Swap training and test families" aria-label="Swap families">⇄</button>
+<label>Test family<select name="target"></select></label>
+<label>Patch budget<select name="budget"><option value="10">10% · 6 patches</option><option value="25" selected>25% · 16 patches</option><option value="40">40% · 26 patches</option></select></label>
+<label>Mask fill<select name="fill"><option value="mean">Mean colour</option><option value="black">Black</option></select></label>
+<label>Split seed<select name="seed"></select></label>
+</form>
+<div class="card visual">
+<div class="row"><h2>Occlusion analysis</h2><span class="tag" id="truth"></span>
+<div class="row pager"><button id="prev" aria-label="Previous sample">‹</button><select id="slot" aria-label="Test sample"></select><button id="next" aria-label="Next sample">›</button></div></div>
+<div id="gallery"></div>
+<div class="row legend"><span class="scale"></span>Low to high impact <span id="hint">Select a heatmap patch to inspect its score.</span></div>
+</div>
+<div id="metrics" aria-live="polite"></div>
+</section>
+<section hidden><div class="row title"><div><h1>Transfer results</h1><p>Compare each detector on familiar and unseen artifact families.</p></div><a id="csv" class="primary" download>Download CSV</a></div>
+<div class="card"><div class="row"><h2>Detection &amp; faithfulness</h2><select aria-label="Result set" id="setting"></select></div>
+<p id="note"></p><div id="table"></div></div>
+<div class="card"><h2>Loss under transfer</h2><p>CGFD measures the change in faithfulness. A negative FADI means accuracy lost more of its starting advantage.</p><div id="loss"></div></div></section>
+<section hidden><div class="title"><h1>Methodology</h1><p>Evaluating the Faithfulness of Occlusion-Based Explanations in Face Forgery Detection Across Unseen Generators</p></div>
+<article class="card">
+<h2>01 &nbsp; Build three synthetic families</h2>
+<p>Each family shares 150 unaltered drawings and adds 150 altered examples. Ring adds a bright circular seam. Blur softens edges and shifts colour. Checker overlays a central pattern of 2 × 2 pixel tiles. These are procedural drawings. The study cannot establish whether a real photograph is authentic.</p>
+<h2>02 &nbsp; Train on one family</h2>
+<p>For each seed from 0 to 9, the model learns from 210 examples. Each family holds out 45 examples per class. A logistic regression classifier uses 1,764 gradient features, 16 radial log-power bins and six colour statistics. Training data determine the scaling. The decision threshold is 50%.</p>
+<h2>03 &nbsp; Rank and test the patches</h2>
+<p>Replace each of the 64 patches in turn. Rank by the drop in probability of the original predicted class. Keep only the highest-ranked patches, then erase those same patches in a separate test. The heatmap shows relative rank within one image. Ties favour earlier positions in row order.</p>
+<code>F = (P(keep) − P(erase)) / 2</code>
+<p>Comprehensiveness is the original confidence minus P(erase). Sufficiency loss is the original confidence minus P(keep). The random reference averages five random selections of equal size. Faithfulness ranges from −0.5 to +0.5 and measures how well the selected patches explain the model’s decision. A wrong prediction can still score highly.</p>
+<h2>04 &nbsp; Measure transfer</h2>
+<code>CGFD = F(source) − F(target)<br>ΔAcc = accuracy(source) − accuracy(target)<br>FADI = CGFD / max(F(source), 0.05) − ΔAcc / max(accuracy(source) − 0.50, 0.05)</code>
+<p>Each comparison holds the detector fixed. The local study computes losses per split before averaging. Variation across splits describes this synthetic dataset only. Constant masks introduce new edges, so check both fills and all three budgets.</p>
+</article></section>
+<footer>Face forgery detection &nbsp; / &nbsp; Synthetic RGB images &nbsp; / &nbsp; 64 × 64 px</footer>
+</main></body></html>
